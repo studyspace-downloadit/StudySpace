@@ -1,0 +1,664 @@
+echo "# StudySpace" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/studyspace-downloadit/StudySpace.git
+git push -u origin main
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpace - Your Student Productivity Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sakura-pink: #FFB7C5;
+            --mint-green: #B8E6B8;
+            --sky-blue: #87CEEB;
+            --lavender: #E6E6FA;
+            --sunshine-yellow: #FFD700;
+            --coral: #FF7F7F;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--sakura-pink);
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card.lofi {
+            background: linear-gradient(135deg, var(--mint-green), var(--sky-blue));
+            color: white;
+        }
+
+        .card.study {
+            background: linear-gradient(135deg, var(--lavender), var(--sakura-pink));
+            color: #333;
+        }
+
+        .card.calendar {
+            background: linear-gradient(135deg, var(--sunshine-yellow), var(--coral));
+            color: white;
+        }
+
+        .card.discounts {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            color: white;
+        }
+
+        .card.chat {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            color: #333;
+        }
+
+        .card.finance {
+            background: linear-gradient(135deg, #d299c2, #fef9d7);
+            color: #333;
+        }
+
+        .card h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            font-size: 2em;
+        }
+
+        .btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+        }
+
+        .music-player {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: white;
+            border-radius: 3px;
+            width: 0%;
+            animation: progress 30s linear infinite;
+        }
+
+        @keyframes progress {
+            to { width: 100%; }
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin: 15px 0;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        .discount-item {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            margin: 15px 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 10px 15px;
+            outline: none;
+        }
+
+        .finance-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            float: right;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .finance-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .accessibility-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 50px;
+            padding: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .accessibility-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .accessibility-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .high-contrast {
+            filter: contrast(1.5);
+        }
+
+        .large-text {
+            font-size: 1.2em !important;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">🌸 StudySpace ✨</div>
+                <div class="user-info">
+                    <span>👋 Welcome, Student!</span>
+                    <span>💰 Balance: $450</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Lo-Fi Music Section -->
+            <div class="card lofi">
+                <h2><span class="card-icon">🎵</span> Lo-Fi Study Beats</h2>
+                <p>Perfect background music for focused studying</p>
+                <div class="music-player">
+                    <div>🎧 Now Playing: "Dreamy Campus" - Study Vibes</div>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="btn">⏮️</button>
+                        <button class="btn">⏯️</button>
+                        <button class="btn">⏭️</button>
+                    </div>
+                </div>
+                <button class="btn" onclick="openModal('musicModal')">Browse Playlists</button>
+            </div>
+
+            <!-- Study Techniques Section -->
+            <div class="card study">
+                <h2><span class="card-icon">📚</span> Study Techniques</h2>
+                <p>Master your learning with proven methods</p>
+                <ul style="margin: 15px 0;">
+                    <li>🎯 Pomodoro Technique</li>
+                    <li>🧠 Active Recall</li>
+                    <li>📊 Spaced Repetition</li>
+                    <li>📝 Cornell Note-Taking</li>
+                </ul>
+                <button class="btn" onclick="openModal('studyModal')">Explore More</button>
+            </div>
+
+            <!-- Calendar/Schedule Section -->
+            <div class="card calendar">
+                <h2><span class="card-icon">📅</span> My Schedule</h2>
+                <p>Stay organized with your classes</p>
+                <div class="calendar-grid">
+                    <div class="calendar-day">S</div>
+                    <div class="calendar-day">M</div>
+                    <div class="calendar-day">T</div>
+                    <div class="calendar-day">W</div>
+                    <div class="calendar-day">T</div>
+                    <div class="calendar-day">F</div>
+                    <div class="calendar-day">S</div>
+                    <div class="calendar-day">1</div>
+                    <div class="calendar-day">2</div>
+                    <div class="calendar-day">3</div>
+                    <div class="calendar-day">4</div>
+                    <div class="calendar-day">5</div>
+                    <div class="calendar-day">6</div>
+                    <div class="calendar-day">7</div>
+                </div>
+                <button class="btn" onclick="openModal('calendarModal')">Full Calendar</button>
+            </div>
+
+            <!-- Student Discounts Section -->
+            <div class="card discounts">
+                <h2><span class="card-icon">🎫</span> Student Discounts</h2>
+                <p>Save money with exclusive deals</p>
+                <div class="discount-item">
+                    <div>
+                        <strong>Amazon Prime Student</strong><br>
+                        <small>6 months free, then $7.49/month</small>
+                    </div>
+                    <button class="btn btn-secondary">Claim</button>
+                </div>
+                <div class="discount-item">
+                    <div>
+                        <strong>Adobe Creative Cloud</strong><br>
+                        <small>$29.99/month (save $40)</small>
+                    </div>
+                    <button class="btn btn-secondary">Claim</button>
+                </div>
+                <button class="btn" onclick="openModal('discountsModal')">View All</button>
+            </div>
+
+            <!-- Student Chat Section -->
+            <div class="card chat">
+                <h2><span class="card-icon">💬</span> Student Chat</h2>
+                <p>Connect with fellow students</p>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div style="margin-bottom: 10px;">
+                            <strong>StudyBuddy:</strong> Anyone else struggling with calculus? 📚
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <strong>UniLife:</strong> I feel you! Study group tomorrow? 🤝
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <strong>Freshman2024:</strong> Thanks for all the advice everyone! 💙
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type your message..." id="chatInput">
+                        <button class="btn" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+                <small>✨ Messages are moderated for a safe environment</small>
+            </div>
+
+            <!-- Finance Tracker Section -->
+            <div class="card finance">
+                <h2><span class="card-icon">💰</span> Finance Tracker</h2>
+                <p>Manage your tuition and daily spending</p>
+                <div class="finance-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">$2,500</div>
+                        <div>Tuition Saved</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">$450</div>
+                        <div>Available</div>
+                    </div>
+                </div>
+                <button class="btn" onclick="openModal('financeModal')">Add Funds</button>
+                <button class="btn btn-secondary" onclick="openModal('expenseModal')">Track Expenses</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="musicModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('musicModal')">&times;</span>
+            <h2>🎵 Lo-Fi Playlists</h2>
+            <div style="margin: 20px 0;">
+                <h3>Study Focus</h3>
+                <ul>
+                    <li>🌸 Japanese Garden Vibes</li>
+                    <li>☕ Coffee Shop Ambience</li>
+                    <li>🌙 Late Night Sessions</li>
+                    <li>📚 Library Atmosphere</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="studyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('studyModal')">&times;</span>
+            <h2>📚 Study Techniques</h2>
+            <div style="margin: 20px 0;">
+                <h3>Proven Methods</h3>
+                <p><strong>🎯 Pomodoro Technique:</strong> 25 min study, 5 min break</p>
+                <p><strong>🧠 Active Recall:</strong> Test yourself regularly</p>
+                <p><strong>📊 Spaced Repetition:</strong> Review at increasing intervals</p>
+                <p><strong>📝 Cornell Notes:</strong> Organized note-taking system</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="calendarModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('calendarModal')">&times;</span>
+            <h2>📅 Full Calendar</h2>
+            <div style="margin: 20px 0;">
+                <p>Your complete schedule and upcoming assignments</p>
+                <button class="btn">Add Event</button>
+                <button class="btn btn-secondary">View Assignments</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="discountsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('discountsModal')">&times;</span>
+            <h2>🎫 All Student Discounts</h2>
+            <div style="margin: 20px 0;">
+                <div class="discount-item">
+                    <div>
+                        <strong>Spotify Student</strong><br>
+                        <small>$4.99/month with Hulu</small>
+                    </div>
+                    <button class="btn btn-secondary">Claim</button>
+                </div>
+                <div class="discount-item">
+                    <div>
+                        <strong>Microsoft Office</strong><br>
+                        <small>Free with .edu email</small>
+                    </div>
+                    <button class="btn btn-secondary">Claim</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="financeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('financeModal')">&times;</span>
+            <h2>💰 Add Funds</h2>
+            <div style="margin: 20px 0;">
+                <input type="number" placeholder="Amount" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 10px;">
+                <button class="btn">Add to Balance</button>
+                <button class="btn btn-secondary">Set Budget Goal</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('expenseModal')">&times;</span>
+            <h2>💸 Track Expenses</h2>
+            <div style="margin: 20px 0;">
+                <input type="text" placeholder="Description" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 10px;">
+                <input type="number" placeholder="Amount" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 10px;">
+                <button class="btn">Add Expense</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessibility Controls -->
+    <div class="accessibility-controls">
+        <button class="accessibility-btn" onclick="toggleHighContrast()" title="High Contrast">👁️</button>
+        <button class="accessibility-btn" onclick="toggleLargeText()" title="Large Text">🔍</button>
+        <button class="accessibility-btn" onclick="toggleColorBlind()" title="Color Blind Mode">🌈</button>
+    </div>
+
+    <script>
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Chat Functions
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            
+            if (input.value.trim()) {
+                // Simple profanity filter
+                let message = input.value;
+                const badWords = ['badword1', 'badword2', 'badword3']; // Add more as needed
+                badWords.forEach(word => {
+                    message = message.replace(new RegExp(word, 'gi'), '***');
+                });
+
+                const newMessage = document.createElement('div');
+                newMessage.style.marginBottom = '10px';
+                newMessage.innerHTML = `<strong>You:</strong> ${message}`;
+                messages.appendChild(newMessage);
+                messages.scrollTop = messages.scrollHeight;
+                input.value = '';
+            }
+        }
+
+        // Accessibility Functions
+        function toggleHighContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        function toggleLargeText() {
+            document.body.classList.toggle('large-text');
+        }
+
+        function toggleColorBlind() {
+            document.body.classList.toggle('color-blind');
+        }
+
+        // Enter key for chat
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Simulate music progress
+        setInterval(() => {
+            const progress = document.querySelector('.progress');
+            if (progress.style.width === '100%') {
+                progress.style.width = '0%';
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
